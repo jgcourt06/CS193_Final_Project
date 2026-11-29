@@ -6,6 +6,8 @@ calculate what equipment, dates, or times will be best for maximizing future res
 
 *ADD HIGH_LEVEL DESCRIPTION HERE AFTER I FINISH CODING*
 ![flowchart](https://github.com/user-attachments/assets/540351ab-41e6-4aa4-86bc-f53fd1aa6529)
+![SystemDiagram](https://github.com/user-attachments/assets/48f5128b-7aa9-42c1-88be-94746e31d101)
+
 
 Tech stack: Java, BufferedReader, PrintWriter, FileReader, FileWriter, Math class, data stored in txt file
 
