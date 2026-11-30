@@ -34,6 +34,7 @@ public class Main {
             while (!cloudCvgIsDigit(cloudCoverage) || (Integer.parseInt(cloudCoverage) < 0 || Integer.parseInt(cloudCoverage) > 100)) {
                 if(cloudCvgIsDigit(cloudCoverage)) {
                     IO.println("Error! Please enter a number between 0 and 100.");
+                    cloudCoverage = IO.readln().trim();
                 } else {
                     IO.println("Error! Enter cloud coverage as a number without percent sign:\n");
                     cloudCoverage = IO.readln().trim();
@@ -119,17 +120,23 @@ public class Main {
     be enough clear sky for the session and specific goals */
     public static void makeSessionPrediction() {
         try (BufferedReader br = new BufferedReader(new FileReader("Journal.txt")); PrintWriter pw = new PrintWriter(new FileOutputStream("equipmentRanking.txt", false))) {
-                String newGoal = IO.readln("What are you trying to see this stargazing session? Stars, constellations, or shooting stars?");
+                String newGoal = IO.readln("What are you trying to see this stargazing session? Stars, constellations, or shooting stars?").trim();
                 while(!(newGoal.equalsIgnoreCase("stars") || newGoal.equalsIgnoreCase("constellations") || newGoal.equalsIgnoreCase("shooting stars"))) {
                     IO.println("Error! Please enter stars, constellations, or shooting stars.\n");
-                    newGoal = IO.readln();
+                    newGoal = IO.readln().trim();
                 }
-                int newSessionCloudCover = 0;
-                try {
-                    newSessionCloudCover = Integer.parseInt(IO.readln("What is the cloud cover for this stargazing sesion?\n"));
-                } catch (NumberFormatException e) {
-                    e.printStackTrace();
+                String cloudCoverInput = IO.readln("What is the cloud cover for this stargazing session?\n").trim();
+                while (!cloudCvgIsDigit(cloudCoverInput)
+                        || Integer.parseInt(cloudCoverInput) < 0
+                        || Integer.parseInt(cloudCoverInput) > 100) {
+                    if (cloudCvgIsDigit(cloudCoverInput)) {
+                        IO.println("Error! Please enter a number between 0 and 100.");
+                    } else {
+                        IO.println("Error! Enter cloud cover as a number without percent sign:");
+                    }
+                    cloudCoverInput = IO.readln().trim();
                 }
+                int newSessionCloudCover = Integer.parseInt(cloudCoverInput);
                 String line = br.readLine();
                 ArrayList<String> equipment = new ArrayList<>();
                 ArrayList<Integer> totals = new ArrayList<>();
@@ -143,7 +150,7 @@ public class Main {
                     if(currentEntryLine[2].equalsIgnoreCase(newGoal)) {
                         if((newGoal.equalsIgnoreCase("stars") && Integer.parseInt(currentEntryLine[0]) <= 50) ||
                                 (newGoal.equalsIgnoreCase("constellations") && Integer.parseInt(currentEntryLine[0]) <= 30) ||
-                                (newGoal.equalsIgnoreCase("shooting stars") && Integer.parseInt(currentEntryLine[0]) >= 40)) {
+                                (newGoal.equalsIgnoreCase("shooting stars") && Integer.parseInt(currentEntryLine[0]) <= 40)) {
                             boolean isUniqueEquipment = true;
                             for (int i = 0; i < equipment.size(); i++) {
                                 if ((equipment.get(i).equalsIgnoreCase(currentEntryLine[1]))) {
@@ -244,6 +251,7 @@ public class Main {
                 }
                 IO.println("Sorry! Your cloud cover of " + newSessionCloudCover + " to try to see " + newGoal + " is above the recommended maximum of " + cloudCoverMaximum + " to view " + newGoal + ".");
             }
+            equipmentReader.close();
 
         } catch (IOException e) {
             e.printStackTrace();
