@@ -31,9 +31,13 @@ public class Main {
         try {
             //Prompting user for session info for entry. Checks for valid input
             String cloudCoverage = IO.readln("Enter the cloud coverage percent as a number, without the percent sign:\n").trim();
-            while (!cloudCvgIsDigit(cloudCoverage)) {
-                IO.println("Error! Enter cloud coverage as a number without percent sign:\n");
-                cloudCoverage = IO.readln().trim();
+            while (!cloudCvgIsDigit(cloudCoverage) || (Integer.parseInt(cloudCoverage) < 0 || Integer.parseInt(cloudCoverage) > 100)) {
+                if(cloudCvgIsDigit(cloudCoverage)) {
+                    IO.println("Error! Please enter a number between 0 and 100.");
+                } else {
+                    IO.println("Error! Enter cloud coverage as a number without percent sign:\n");
+                    cloudCoverage = IO.readln().trim();
+                }
             }
 
             String primaryEquipment = IO.readln("Enter the main piece of equipment you used:\n").trim();
@@ -220,7 +224,15 @@ public class Main {
             if((newGoal.equalsIgnoreCase("stars") && newSessionCloudCover <= 50) ||
                     (newGoal.equalsIgnoreCase("constellations") && newSessionCloudCover <= 30) ||
                     (newGoal.equalsIgnoreCase("shooting stars") && newSessionCloudCover <= 40)) {
-                IO.println("For the best results in looking for " + newGoal + ", you should use a " + equipmentLine + ".");
+                if (equipment.isEmpty()) {
+                    IO.println("No past sessions matched your goal and cloud-cover filter for " + newGoal + ".");
+                } else {
+                    int limit = Math.min(3, equipment.size());
+                    IO.println("For the best results in looking for " + newGoal + ", these are your top " + limit + " option(s) of equipment, in order:");
+                    for (int i = 0; i < limit; i++) {
+                        IO.println((i + 1) + ": " + equipment.get(i));
+                    }
+                }
             } else {
                 int cloudCoverMaximum = 0;
                 if(newGoal.equalsIgnoreCase("stars")) {
