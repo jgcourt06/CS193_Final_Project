@@ -31,9 +31,13 @@ public class Main {
         try {
             //Prompting user for session info for entry. Checks for valid input
             String cloudCoverage = IO.readln("Enter the cloud coverage percent as a number, without the percent sign:\n").trim();
-            while (!cloudCvgIsDigit(cloudCoverage)) {
-                IO.println("Error! Enter cloud coverage as a number without percent sign:\n");
-                cloudCoverage = IO.readln().trim();
+            while (!cloudCvgIsDigit(cloudCoverage) || (Integer.parseInt(cloudCoverage) < 0 || Integer.parseInt(cloudCoverage) > 100)) {
+                if(cloudCvgIsDigit(cloudCoverage)) {
+                    IO.println("Error! Please enter a number between 0 and 100.");
+                } else {
+                    IO.println("Error! Enter cloud coverage as a number without percent sign:\n");
+                    cloudCoverage = IO.readln().trim();
+                }
             }
 
             String primaryEquipment = IO.readln("Enter the main piece of equipment you used:\n").trim();
