@@ -220,7 +220,15 @@ public class Main {
             if((newGoal.equalsIgnoreCase("stars") && newSessionCloudCover <= 50) ||
                     (newGoal.equalsIgnoreCase("constellations") && newSessionCloudCover <= 30) ||
                     (newGoal.equalsIgnoreCase("shooting stars") && newSessionCloudCover <= 40)) {
-                IO.println("For the best results in looking for " + newGoal + ", you should use a " + equipmentLine + ".");
+                if (equipment.isEmpty()) {
+                    IO.println("No past sessions matched your goal and cloud-cover filter for " + newGoal + ".");
+                } else {
+                    int limit = Math.min(3, equipment.size());
+                    IO.println("For the best results in looking for " + newGoal + ", these are your top " + limit + " option(s) of equipment, in order:");
+                    for (int i = 0; i < limit; i++) {
+                        IO.println((i + 1) + ": " + equipment.get(i));
+                    }
+                }
             } else {
                 int cloudCoverMaximum = 0;
                 if(newGoal.equalsIgnoreCase("stars")) {
