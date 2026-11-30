@@ -43,4 +43,4 @@ Step by step for cloning
 - [x] Read input on users desired goals for next stargazing session and analyze if that goal was in any past results and how it’s success rate was, and what equipment was used
 - [x] Calculate what conditions and equipment would be best for users desired goals and print it to the user
 
-*VIDEO LINK AFTER RECORDED*
+Video walkthrough link: https://www.youtube.com/watch?v=JzmWQC5QcdU
